@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint ERP System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo" style="display: flex; align-items: center; gap: 10px;">
+            <img src="{{ url_for('static', filename='image.png') }}" alt="SRM Logo" style="height: 40px;">
+            <span>SRM Complaint Portal</span>
+        </div>
+        <div class="nav-links">
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('about') }}">About</a>
+            {% if notifications %}
+            <span class="notification-wrapper">
+                <a href="{{ url_for('notifications') }}"
+                    style="background:rgba(255,255,255,0.1); padding:0.3rem 0.6rem; border-radius:4px; color:white; text-decoration:none;">
+                    🔔 {{ notifications|length }}
+                </a>
+            </span>
+            {% endif %}
+
+            {% if current_user.role == 'admin' %}
+            <a href="{{ url_for('admin_dashboard') }}">Home</a>
+            <a href="{{ url_for('admin_users') }}">Users</a>
+            <a href="{{ url_for('admin_depts') }}">Depts</a>
+            <a href="{{ url_for('admin_tickets') }}">Tickets</a>
+            <a href="{{ url_for('admin_analytics') }}">Analytics</a>
+            <a href="{{ url_for('admin_logs') }}">Logs</a>
+            {% elif current_user.role == 'user' %}
+            <a href="{{ url_for('user_dashboard') }}">Home</a>
+            <a href="{{ url_for('user_raise_ticket') }}">Raise</a>
+            <a href="{{ url_for('user_history') }}">History</a>
+            <a href="{{ url_for('user_faq') }}">Help</a>
+            {% elif current_user.role == 'department' %}
+            <a href="{{ url_for('dept_dashboard') }}">Home</a>
+            <a href="{{ url_for('dept_active') }}">Active</a>
+            <a href="{{ url_for('dept_history') }}">History</a>
+            <a href="{{ url_for('dept_reports') }}">Reports</a>
+            {% endif %}
+
+            <span style="opacity:0.7; border-left:1px solid #ffffffaa; padding-left:1rem; margin-left:1rem;">
+                {{ current_user.name }}
+            </span>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    {% if notifications %}
+    <div style="background:#fff3cd; padding:0.5rem; text-align:center; border-bottom:1px solid #ffeeba;">
+        {% for notif in notifications[:1] %}
+        <a href="{{ url_for('mark_notification_read', id=notif.id) }}"
+            style="color:#856404; text-decoration:none; font-weight:bold;">
+            🔔 {{ notif.message }} (Click to dismiss)
+        </a>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="flashes">
+            {% for message in messages %}
+            <div class="flash">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+        <div
+            style="text-align: center; margin-top: 3rem; color: #999; font-size: 0.8rem; border-top: 1px solid #eee; padding-top: 1rem;">
+            &copy; 2026 SRM Group of Institutions. All rights reserved.
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>User Dashboard</h2>
+    <div class="dashboard-grid">
+        <a href="{{ url_for('user_raise_ticket') }}" class="card stats-card"
+            style="text-decoration:none; display:block; border-top-color: var(--secondary);">
+            <div class="stats-number">+</div>
+            <div class="stats-label">Raise New Ticket</div>
+        </a>
+        <a href="{{ url_for('user_history') }}" class="card stats-card" style="text-decoration:none; display:block;">
+            <div class="stats-number">{{ recent_tickets|length }}</div>
+            <div class="stats-label">Active/Recent Tickets</div>
+        </a>
+    </div>
+
+    <h3>Recent Activity</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Department</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ticket in recent_tickets %}
+            <tr>
+                <td>#{{ ticket.id }}</td>
+                <td>{{ ticket.department.name }}</td>
+                <td>{{ ticket.status }}</td>
+                <td>{{ ticket.created_at.strftime('%Y-%m-%d') }}</td>
+                <td><a href="{{ url_for('ticket_details', id=ticket.id) }}" class="btn btn-secondary"
+                        style="padding:0.3rem 0.6rem;">View</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

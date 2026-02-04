@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h2>Your Notifications</h2>
+        <a href="{{ url_for('mark_all_notifications_read') }}" class="btn btn-secondary" style="font-size:0.9rem;">Mark
+            All as Read</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for n in notifications %}
+            <tr style="background: {% if not n.is_read %}#fff3cd{% else %}white{% endif %};">
+                <td style="white-space:nowrap; font-size:0.9rem; color:#666;">
+                    {{ n.created_at.strftime('%Y-%m-%d %H:%M') }}
+                </td>
+                <td>{{ n.message }}</td>
+                <td>
+                    {% if not n.is_read %}
+                    <span class="badge"
+                        style="background:#dc3545; color:white; padding:0.2rem 0.5rem; border-radius:4px;">New</span>
+                    {% else %}
+                    <span style="color:#28a745;">Read</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if n.link %}
+                    <a href="{{ n.link }}" class="btn btn-secondary"
+                        style="padding:0.3rem 0.8rem; font-size:0.8rem;">View</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="text-align:center;">No notifications found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

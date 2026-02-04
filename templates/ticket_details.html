@@ -1,0 +1,241 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="ticket-header" style="border-bottom: 2px solid #eee; padding-bottom: 1rem; margin-bottom: 1rem;">
+        <div>
+            <h2 style="margin-bottom:0.2rem;">Ticket #{{ ticket.id }}</h2>
+            <span style="color:#666; font-size:0.9rem;">
+                Created: {{ ticket.created_at.strftime('%d %b %Y, %I:%M %p') }}
+            </span>
+        </div>
+        <div style="text-align:right;">
+            <span
+                style="font-size:1.2rem; font-weight:bold; color: {% if ticket.status == 'Completed' %}green{% else %}orange{% endif %};">
+                {{ ticket.status }}
+            </span>
+            <br>
+            <span class="badge"
+                style="background: {% if ticket.priority == 'High' %}#dc3545{% elif ticket.priority == 'Medium' %}#ffc107{% else %}#28a745{% endif %}; font-size:0.9rem; padding:0.3rem 0.6rem; border-radius:4px; margin-top:0.5rem; display:inline-block; color:white;">
+                {{ ticket.priority }} Priority
+            </span>
+        </div>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <div class="tabs" style="display:flex; gap:1rem; border-bottom:1px solid #ddd; margin-bottom:1.5rem;">
+        <button onclick="openTab('details')" class="tab-btn active"
+            style="background:none; border:none; border-bottom:3px solid var(--primary); padding:0.5rem 1rem; cursor:pointer; font-weight:bold; color:var(--primary);">Details</button>
+        <button onclick="openTab('chat')" class="tab-btn"
+            style="background:none; border:none; padding:0.5rem 1rem; cursor:pointer; color:#666;">Discussion</button>
+        <button onclick="openTab('timeline')" class="tab-btn"
+            style="background:none; border:none; padding:0.5rem 1rem; cursor:pointer; color:#666;">Activity Log</button>
+    </div>
+
+    <!-- Tab Content: Details -->
+    <div id="details" class="tab-content">
+        <div class="dashboard-grid">
+            <!-- Left: Description & Media -->
+            <div style="flex:2;">
+                <div style="margin-bottom:2rem;">
+                    <h3>Problem Description</h3>
+                    <p style="background:#f8f9fa; padding:1.5rem; border-radius:8px; line-height:1.6;">{{
+                        ticket.description }}</p>
+                </div>
+
+                <!-- Unified Media Section -->
+                {% if ticket.complaint_media or ticket.resolution_media %}
+                <div style="margin-bottom:2rem;">
+                    <h3>Media & Evidence</h3>
+                    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+
+                        <!-- 1. Original Complaint Media -->
+                        {% if ticket.complaint_media %}
+                        <div
+                            style="flex:1; min-width:250px; background:white; padding:1rem; border:1px solid #eee; border-radius:8px;">
+                            <strong style="display:block; margin-bottom:0.5rem; color:#d63031;">1. Complaint
+                                Evidence</strong>
+                            <div style="text-align:center;">
+                                <a href="{{ url_for('static', filename=ticket.complaint_media) }}" target="_blank"
+                                    style="text-decoration:none; display:block; margin-bottom:0.5rem;">
+                                    <div
+                                        style="width:100%; height:150px; background:#f1f1f1; display:flex; align-items:center; justify-content:center; border-radius:4px; color:#666;">
+                                        Preview File
+                                    </div>
+                                </a>
+                                <a href="{{ url_for('static', filename=ticket.complaint_media) }}" target="_blank"
+                                    class="btn btn-secondary" style="width:100%;">View Original</a>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- 2. Resolution Proof -->
+                        {% if ticket.resolution_media %}
+                        <div
+                            style="flex:1; min-width:250px; background:white; padding:1rem; border:1px solid #eee; border-radius:8px;">
+                            <strong style="display:block; margin-bottom:0.5rem; color:#28a745;">2. Resolution
+                                Proof</strong>
+                            <div style="text-align:center;">
+                                <a href="{{ url_for('static', filename=ticket.resolution_media) }}" target="_blank"
+                                    style="text-decoration:none; display:block; margin-bottom:0.5rem;">
+                                    <div
+                                        style="width:100%; height:150px; background:#f1f1f1; display:flex; align-items:center; justify-content:center; border-radius:4px; color:#666;">
+                                        Preview Proof
+                                    </div>
+                                </a>
+                                <a href="{{ url_for('static', filename=ticket.resolution_media) }}" target="_blank"
+                                    class="btn" style="width:100%;">View Proof</a>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Actions Section for Dept/User -->
+                <div style="background:#fff3cd; padding:1.5rem; border-radius:8px; border:1px solid #ffeeba;">
+                    <h3>Actions</h3>
+
+                    {% if current_user.role == 'department' and ticket.status != 'Completed' %}
+                    <form method="POST" action="{{ url_for('update_status', id=ticket.id) }}"
+                        enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label>Update Status</label>
+                            <select name="status" id="statusSelect" onchange="toggleProofField()"
+                                style="padding:0.5rem;">
+                                <option value="On Going" {% if ticket.status=='On Going' %}selected{% endif %}>On Going
+                                </option>
+                                <option value="Finished and Waiting" {% if ticket.status=='Finished and Waiting'
+                                    %}selected{% endif %}>Finished (Pending Verification)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="proofContainer" style="display:none;">
+                            <label>Upload Resolution Proof</label>
+                            <input type="file" name="proof" id="proofInput">
+                        </div>
+                        <button type="submit">Update Ticket</button>
+                    </form>
+                    {% elif current_user.role == 'user' and ticket.status == 'Finished and Waiting' %}
+                    <p>The department has marked this as finished. Please review the <strong>Resolution Proof</strong>
+                        above before verifying.</p>
+                    <form method="POST" action="{{ url_for('verify_close', id=ticket.id) }}">
+                        <button type="submit" style="background:green;">✅ Verify & Close Ticket</button>
+                    </form>
+                    {% else %}
+                    <p>No pending actions available at this stage.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Right: Contact Info -->
+            <div style="flex:1; background:#f8f9fa; padding:1.5rem; border-radius:8px; height:fit-content;">
+                <h3 style="border-bottom:1px solid #ddd; padding-bottom:0.5rem; margin-bottom:1rem;">Contact Info</h3>
+                <div style="margin-bottom:1.5rem;">
+                    <strong>Raised By:</strong><br>
+                    {{ ticket.raiser.name }}<br>
+                    <small>{{ ticket.raiser.designation }}</small><br>
+                    📞 {{ ticket.raiser.phone }}
+                </div>
+                <div>
+                    <strong>Assigned to:</strong><br>
+                    {{ ticket.department.name }}<br>
+                    <small>Office: {{ ticket.department.office_number }}</small><br>
+                    📧 {{ ticket.department.email }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab Content: Chat -->
+    <div id="chat" class="tab-content" style="display:none;">
+        <div class="chat-box" id="scrolling-chat">
+            {% for msg in ticket.messages %}
+            <div class="message {% if msg.sender_id == current_user.id %}sent{% else %}received{% endif %}">
+                <div class="message-content">{{ msg.content }}</div>
+                <small class="message-meta">{{ msg.sender.name }} • {{ msg.timestamp.strftime('%I:%M %p, %d %b')
+                    }}</small>
+            </div>
+            {% else %}
+            <div style="text-align:center; padding:2rem; color:#999;">
+                <p>No messages yet.</p>
+                <p>Use this space to discuss updates or ask for clarification.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if ticket.status != 'Completed' %}
+        <form method="POST" action="{{ url_for('send_message', id=ticket.id) }}"
+            style="display:flex; gap:1rem; margin-top:1rem;">
+            <input type="text" name="content" placeholder="Type your message here..." required style="flex-grow:1;">
+            <button type="submit">Send Message</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <!-- Tab Content: Timeline -->
+    <div id="timeline" class="tab-content" style="display:none;">
+        <div style="font-size:0.9rem;">
+            {% for log in logs %}
+            <div
+                style="margin-bottom:1rem; border-left:3px solid var(--primary); padding-left:1rem; position:relative;">
+                <!-- Dot for timeline visual could go here -->
+                <div style="font-weight:bold;">{{ log.action }}</div>
+                <div style="color:#555;">{{ log.details }}</div>
+                <small style="color:#999">{{ log.timestamp.strftime('%d %b %Y, %I:%M %p') }}</small>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(tabName) {
+        // Hide all
+        var contents = document.getElementsByClassName("tab-content");
+        for (var i = 0; i < contents.length; i++) {
+            contents[i].style.display = "none";
+        }
+
+        // Deactivate all buttons
+        var buttons = document.getElementsByClassName("tab-btn");
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].style.borderBottom = "none";
+            buttons[i].style.color = "#666";
+            buttons[i].classList.remove("active");
+        }
+
+        // Show current
+        document.getElementById(tabName).style.display = "block";
+
+        // Activate button
+        var activeBtn = Array.from(buttons).find(btn => btn.innerText.toLowerCase().includes(tabName.substring(0, 3))); // simple heuristic
+        if (event.currentTarget) {
+            event.currentTarget.style.borderBottom = "3px solid var(--primary)";
+            event.currentTarget.style.color = "var(--primary)";
+        }
+    }
+
+    // Auto-scroll chat
+    var chatBox = document.getElementById("scrolling-chat");
+    if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+
+    function toggleProofField() {
+        var status = document.getElementById("statusSelect").value;
+        var proofContainer = document.getElementById("proofContainer");
+        var proofInput = document.getElementById("proofInput");
+
+        if (status === "Finished and Waiting") {
+            proofContainer.style.display = "block";
+            proofInput.required = true;
+        } else {
+            proofContainer.style.display = "none";
+            proofInput.required = false;
+            proofInput.value = "";
+        }
+    }
+
+    // Init proof field state
+    if (document.getElementById("statusSelect")) toggleProofField();
+</script>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Help & Guidelines</h2>
+
+    <div style="margin-bottom:2rem;">
+        <h3>How to Raise a Ticket?</h3>
+        <p>1. Go to "Raise Ticket" from your dashboard.</p>
+        <p>2. Select the relevant Department.</p>
+        <p>3. Choose the Priority Level (High/Medium/Low).</p>
+        <p>4. Describe your issue clearly.</p>
+        <p>5. (Optional but Recommended) Upload a photo or video evidence.</p>
+        <p>6. Click Submit. The department will be notified immediately.</p>
+    </div>
+
+    <div style="margin-bottom:2rem;">
+        <h3>What do the Priority Levels mean?</h3>
+        <ul>
+            <li><strong style="color:#d63031;">High</strong>: Urgent issues affecting safety or critical operations
+                (e.g., Fire, Power Outage).</li>
+            <li><strong style="color:#fdcb6e;">Medium</strong>: Standard issues needing attention soon (e.g., Broken
+                Chair, IT issue).</li>
+            <li><strong style="color:#00b894;">Low</strong>: Cosmetic or non-urgent requests (e.g., Paint touch-up).
+            </li>
+        </ul>
+    </div>
+
+    <div>
+        <h3>How to Close a Ticket?</h3>
+        <p>Only YOU (The Raiser) can permanently close a ticket. Once the Department marks a ticket as "Finished", you
+            will see a green "Verify & Close" button on the ticket details page. Please verify the work is done before
+            clicking it.</p>
+    </div>
+</div>
+{% endblock %}

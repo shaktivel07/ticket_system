@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Department Dashboard - {{ current_user.name }}</h2>
+    <div class="dashboard-grid">
+        <div class="card stats-card">
+            <div class="stats-number">{{ active_count }}</div>
+            <div class="stats-label">Active Tickets</div>
+        </div>
+        <div class="card" style="display:flex; flex-direction:column; justify-content:center; align-items:center;">
+            <a href="{{ url_for('dept_active') }}" class="btn"
+                style="margin-bottom:1rem; width:100%; text-align:center;">View Active Jobs</a>
+            <a href="{{ url_for('dept_history') }}" class="btn btn-secondary"
+                style="width:100%; text-align:center;">View History</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

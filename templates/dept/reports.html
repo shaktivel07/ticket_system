@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Performance Report</h2>
+
+    <div
+        style="display:flex; justify-content:center; align-items:center; height:300px; background:#f8f9fa; border-radius:8px;">
+        <div style="text-align:center;">
+            <h3>Completion Rate</h3>
+            {% if total > 0 %}
+            <div style="font-size:4rem; font-weight:bold; color:var(--primary);">
+                {{ ((closed / total) * 100) | round(1) }}%
+            </div>
+            <p>You have closed <strong>{{ closed }}</strong> out of <strong>{{ total }}</strong> assigned tickets.</p>
+            {% else %}
+            <p>No tickets assigned yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div style="margin-top:2rem;">
+        <h3>Tips for Improvement</h3>
+        <ul style="margin-left:2rem; line-height:1.6; color:#555;">
+            <li>Respond to tickets within 24 hours.</li>
+            <li>Always attach clear proof images for resolution.</li>
+            <li>Maintain professional communication in chat.</li>
+            <li>Prioritize "High" priority tickets.</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

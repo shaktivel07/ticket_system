@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>My Ticket History</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ticket ID</th>
+                <th>Department</th>
+                <th>Status</th>
+                <th>Date Raised</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ticket in tickets %}
+            <tr>
+                <td>#{{ ticket.id }}</td>
+                <td>{{ ticket.department.name }}</td>
+                <td>
+                    <span
+                        style="font-weight:bold; color: {% if ticket.status == 'Completed' %}green{% else %}orange{% endif %};">
+                        {{ ticket.status }}
+                    </span>
+                </td>
+                <td>{{ ticket.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    <a href="{{ url_for('ticket_details', id=ticket.id) }}" class="btn">Open Details</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" style="text-align:center;">No tickets found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

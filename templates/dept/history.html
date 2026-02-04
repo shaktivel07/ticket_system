@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Resolved History</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Raiser</th>
+                <th>Closed Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ticket in tickets %}
+            <tr>
+                <td>#{{ ticket.id }}</td>
+                <td>{{ ticket.raiser.name }}</td>
+                <td>{{ ticket.closed_at.strftime('%Y-%m-%d') if ticket.closed_at else 'N/A' }}</td>
+                <td><a href="{{ url_for('ticket_details', id=ticket.id) }}" class="btn btn-secondary">View Record</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

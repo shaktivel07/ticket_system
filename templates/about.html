@@ -1,0 +1,147 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container" style="max-width: 1000px;">
+    <!-- Header -->
+    <div style="text-align: center; margin-bottom: 3rem;">
+        <h1
+            style="font-size: 2.5rem; background: -webkit-linear-gradient(left, #004aad, #6c5ce7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem;">
+            About & System Information
+        </h1>
+        <p style="color: #666;">Developer Profile and Technical Specifications</p>
+    </div>
+
+    <!-- Developer Card -->
+    <div class="card"
+        style="padding: 0; overflow: hidden; border-top: 4px solid var(--primary); transition: transform 0.3s; margin-bottom: 2rem;">
+        <div style="display: flex; flex-wrap: wrap;">
+            <!-- Left: Profile -->
+            <div
+                style="flex: 1; min-width: 300px; background: #f8f9fa; padding: 2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-right: 1px solid #eee;">
+                <div
+                    style="width: 160px; height: 160px; border-radius: 50%; overflow: hidden; border: 4px solid white; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 1rem;">
+                    <img src="{{ url_for('static', filename='developer.jpg') }}" alt="Shaktivel"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <h2 style="color: #333; margin-bottom: 0.5rem;">Shaktivel</h2>
+                <span
+                    style="background: #e3f2fd; color: #0d47a1; padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase;">
+                    Data Scientist
+                </span>
+            </div>
+            <!-- Right: Education -->
+            <div
+                style="flex: 2; min-width: 300px; padding: 2rem; display: flex; flex-direction: column; justify-content: center;">
+                <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div style="background: #e3f2fd; padding: 0.5rem; border-radius: 8px; color: var(--primary);">
+                        🎓
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 0.2rem;">Education</h3>
+                        <p style="color: #666;">B.Tech Computer Science Engineering</p>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <div style="background: #ffebee; padding: 0.5rem; border-radius: 8px; color: #c62828;">
+                        📍
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 0.2rem;">Institution</h3>
+                        <p style="color: #666;">SRM Institute of Science and Technology (SRMIST)</p>
+                        <p style="font-size: 0.9rem; color: #999;">Tiruchirappalli Campus</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Info Grid -->
+    <div class="dashboard-grid">
+        <!-- Application -->
+        <div class="card">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; color: #007bff;">
+                🌐 <h3 style="margin:0; border:none; color:inherit;">Application</h3>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; border-bottom: 1px solid #f1f1f1; padding: 0.5rem 0;">
+                <span style="color: #666;">Name</span>
+                <span style="font-weight: 600;">SRM Todo Management System</span>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; border-bottom: 1px solid #f1f1f1; padding: 0.5rem 0;">
+                <span style="color: #666;">Version</span>
+                <span style="font-weight: 600;">v1.2.0-stable</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                <span style="color: #666;">Release Channel</span>
+                <span style="font-weight: 600;">Stable</span>
+            </div>
+        </div>
+
+        <!-- Build Details -->
+        <div class="card">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; color: #9b59b6;">
+                🖥️ <h3 style="margin:0; border:none; color:inherit;">Build Details</h3>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; border-bottom: 1px solid #f1f1f1; padding: 0.5rem 0;">
+                <span style="color: #666;">Build Number</span>
+                <span style="font-weight: 600;">2025.11.20</span>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; border-bottom: 1px solid #f1f1f1; padding: 0.5rem 0;">
+                <span style="color: #666;">Build Type</span>
+                <span style="font-weight: 600;">Production Build</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                <span style="color: #666;">Compiler</span>
+                <span style="font-weight: 600;">SRM Internal Build Pipeline</span>
+            </div>
+        </div>
+
+        <!-- System Status -->
+        <div class="card">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; color: #2ecc71;">
+                📈 <h3 style="margin:0; border:none; color:inherit;">System Status</h3>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; border-bottom: 1px solid #f1f1f1; padding: 0.5rem 0;">
+                <span style="color: #666;">Environment</span>
+                <span style="font-weight: 600;">PRODUCTION</span>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; border-bottom: 1px solid #f1f1f1; padding: 0.5rem 0;">
+                <span style="color: #666;">Uptime</span>
+                <span style="font-weight: 600;">99.982% SLA</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                <span style="color: #666;">Update Channel</span>
+                <span style="font-weight: 600;">Stable</span>
+            </div>
+        </div>
+
+        <!-- Runtime Info -->
+        <div class="card">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; color: #e67e22;">
+                ⚙️ <h3 style="margin:0; border:none; color:inherit;">Runtime Info</h3>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; border-bottom: 1px solid #f1f1f1; padding: 0.5rem 0;">
+                <span style="color: #666;">Platform</span>
+                <span style="font-weight: 600;">SRM Cloud Runtime v3.1</span>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; border-bottom: 1px solid #f1f1f1; padding: 0.5rem 0;">
+                <span style="color: #666;">Database</span>
+                <span style="font-weight: 600;">SRM SQL Engine v12.3</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                <span style="color: #666;">Encryption</span>
+                <span style="font-weight: 600;">AES-256 + SHA-512</span>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+{% endblock %}

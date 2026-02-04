@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+    <h2>Raise a New Complaint</h2>
+    <form method="POST" action="{{ url_for('raise_ticket_api') }}" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Select Department</label>
+            <select name="department_id" required>
+                <option value="">-- Choose Department --</option>
+                {% for dept in departments %}
+                <option value="{{ dept.id }}">{{ dept.name }} ({{ dept.username }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Problem Description</label>
+            <textarea name="description" rows="6" placeholder="Describe the issue in detail..." required></textarea>
+        </div>
+        <div class="form-group">
+            <label>Priority Level</label>
+            <select name="priority" required>
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Upload Image or Video (Evidence)</label>
+            <input type="file" name="media" accept="image/*,video/*">
+        </div>
+        <div style="text-align: right;">
+            <button type="submit" style="font-size: 1.1rem; padding: 1rem 2rem;">🚀 Submit Complaint</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

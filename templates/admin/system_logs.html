@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>System Activity Logs</h2>
+    <p style="color:#666; margin-bottom:1rem;">Showing the last 50 activities across the system.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Ticket ID</th>
+                <th>Action</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                <td><a href="{{ url_for('ticket_details', id=log.ticket_id) }}">#{{ log.ticket_id }}</a></td>
+                <td><strong>{{ log.action }}</strong></td>
+                <td>{{ log.details }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No logs recorded yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

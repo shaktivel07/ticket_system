@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <h2 style="margin:0;">Admin Dashboard</h2>
+        <a href="{{ url_for('admin_export_tickets') }}" class="btn" style="background-color:#28a745;">
+            📊 Download Report (CSV)
+        </a>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="card stats-card">
+            <div class="stats-number">{{ user_count }}</div>
+            <div class="stats-label">Users</div>
+        </div>
+        <div class="card stats-card">
+            <div class="stats-number">{{ dept_count }}</div>
+            <div class="stats-label">Departments</div>
+        </div>
+        <div class="card stats-card">
+            <div class="stats-number">{{ ticket_count }}</div>
+            <div class="stats-label">Total Tickets</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

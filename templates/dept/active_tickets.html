@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Active Tickets</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Raiser</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ticket in tickets %}
+            <tr>
+                <td>#{{ ticket.id }}</td>
+                <td>{{ ticket.raiser.name }}<br><small>{{ ticket.raiser.phone }}</small></td>
+                <td>{{ ticket.description[:50] }}...</td>
+                <td>{{ ticket.status }}</td>
+                <td><a href="{{ url_for('ticket_details', id=ticket.id) }}" class="btn">Manage</a></td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" style="text-align:center;">No active tickets. Good job!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

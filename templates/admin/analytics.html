@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>System Analytics</h2>
+
+    <div class="dashboard-grid">
+        <div class="card stats-card" style="border-top-color: #28a745;">
+            <div class="stats-number">{{ completed }}</div>
+            <div class="stats-label">Completed Tickets</div>
+        </div>
+        <div class="card stats-card" style="border-top-color: #ffc107;">
+            <div class="stats-number">{{ ongoing }}</div>
+            <div class="stats-label">Ongoing Tickets</div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid" style="margin-top:2rem;">
+        <div class="card">
+            <h3>Priority Distribution</h3>
+            <div
+                style="display:flex; justify-content:space-around; align-items:flex-end; height:200px; padding-top:2rem;">
+                <div
+                    style="width:30%; background:#dc3545; height:{{ (high * 10) + 20 }}px; text-align:center; color:white;">
+                    High ({{ high }})
+                </div>
+                <div
+                    style="width:30%; background:#ffc107; height:{{ (med * 10) + 20 }}px; text-align:center; color:white;">
+                    Medium ({{ med }})
+                </div>
+                <div
+                    style="width:30%; background:#28a745; height:{{ (low * 10) + 20 }}px; text-align:center; color:white;">
+                    Low ({{ low }})
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:1rem; color:#666; font-size:0.9rem;">Simple visual representation of
+                current ticket priorities.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
